@@ -1,0 +1,10 @@
+# Replace your-domain.com with your actual domain
+your-domain.com {
+    reverse_proxy app:3000
+    encode gzip
+}
+
+# For local/testing without domain:
+# :80 {
+#     reverse_proxy app:3000
+# }
