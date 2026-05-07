@@ -31,6 +31,13 @@ Mind Mix 是一个 AI 名人对话平台。用户通过 nuwa-skill 蒸馏出的�
 - Caddy ~15MB
 - 剩余 ~1.6GB（用于 API 调用突发）
 
+**Swap（虚拟内存）**：配置 2GB swap。正常运行时不会用到，但 Docker 构建和 `npm install` 时内存可能短暂飙升到 ~1.8GB，swap 防止 OOM kill 进程。
+
+```bash
+sudo fallocate -l 2G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+```
+
 ## 架构
 
 ```
